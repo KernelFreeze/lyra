@@ -38,6 +38,39 @@
           "kind": "song"
         }
       }
+    },
+    {
+      "id": "i.reissued",
+      "type": "library-songs",
+      "attributes": {
+        "name": "Easier to Love You",
+        "artistName": "Porter Robinson",
+        "playParams": {
+          "id": "i.reissued",
+          "kind": "song",
+          "isLibrary": true,
+          "reporting": true,
+          "catalogId": "1740856730",
+          "reportingId": "1887716036"
+        }
+      },
+      "relationships": {
+        "catalog": { "data": [] }
+      }
+    },
+    {
+      "id": "i.oddReporting",
+      "type": "library-songs",
+      "attributes": {
+        "name": "Odd Reporting",
+        "artistName": "Someone",
+        "playParams": {
+          "id": "i.oddReporting",
+          "kind": "song",
+          "catalogId": "123456789",
+          "reportingId": "i.oddReporting"
+        }
+      }
     }
   ]
 }
