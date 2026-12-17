@@ -24,7 +24,10 @@
           "textColor1": "ffffff",
           "textColor2": "eeeeee"
         },
-        "audioTraits": ["lossless", "atmos"]
+        "audioTraits": [
+          "lossless",
+          "atmos"
+        ]
       }
     },
     {
@@ -55,7 +58,9 @@
         }
       },
       "relationships": {
-        "catalog": { "data": [] }
+        "catalog": {
+          "data": []
+        }
       }
     },
     {
@@ -69,6 +74,49 @@
           "kind": "song",
           "catalogId": "123456789",
           "reportingId": "i.oddReporting"
+        }
+      }
+    },
+    {
+      "id": "i.matchedUpload",
+      "type": "library-songs",
+      "attributes": {
+        "name": "Matched Upload",
+        "artistName": "Someone",
+        "playParams": {
+          "id": "i.matchedUpload",
+          "kind": "song",
+          "isLibrary": true,
+          "reporting": false
+        }
+      },
+      "relationships": {
+        "catalog": {
+          "data": [
+            {
+              "id": "1440857781",
+              "type": "songs"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "i.upload",
+      "type": "library-songs",
+      "attributes": {
+        "name": "Home Recording",
+        "artistName": "Me",
+        "playParams": {
+          "id": "i.upload",
+          "kind": "song",
+          "isLibrary": true,
+          "reporting": false
+        }
+      },
+      "relationships": {
+        "catalog": {
+          "data": []
         }
       }
     }

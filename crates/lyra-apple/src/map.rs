@@ -517,7 +517,8 @@ fn track_composer(value: &Value) -> Option<String> {
 }
 
 /// Library songs are played by catalog id: `playParams.reportingId` when it is one,
-/// else `playParams.catalogId`, else `playParams.id`.
+/// else `playParams.catalogId`, else the `catalog` relationship, else `playParams.id`
+/// (an `i.…` id for songs uploaded to iCloud Music Library with no catalog match).
 ///
 /// `catalogId` is the id the song had when it was added to the library and is never
 /// updated. When a label re-releases an album, the old id stops existing in the catalog
@@ -534,13 +535,15 @@ fn track_id(value: &Value) -> Option<String> {
         if let Some(id) = json_str(&params["catalogId"]) {
             return Some(id);
         }
-        if let Some(id) = json_str(&params["id"]) {
-            return Some(id);
-        }
+        // Before `playParams.id`: every library song has one (`i.…`), so a song that only
+        // has its catalog match in the relationship would otherwise never reach it.
         if let Some(id) = value
             .pointer("/relationships/catalog/data/0/id")
             .and_then(json_str)
         {
+            return Some(id);
+        }
+        if let Some(id) = json_str(&params["id"]) {
             return Some(id);
         }
     }
@@ -1128,9 +1131,9 @@ mod tests {
     }
 
     #[test]
-    fn library_song_uses_catalog_id() {
+    fn library_song_plays_its_catalog_id() {
         let tracks = library_tracks_from_response(&load("library_song.json"));
-        assert_eq!(tracks.len(), 4);
+        assert_eq!(tracks.len(), 6);
         assert_eq!(tracks[0].id, "617154367");
         assert_ne!(tracks[0].id, "i.librarySong");
         assert!(tracks[0].in_library);
@@ -1148,6 +1151,15 @@ mod tests {
         assert_eq!(tracks[2].id, "1887716036");
         // A reportingId that is not a catalog id is ignored.
         assert_eq!(tracks[3].id, "123456789");
+    }
+
+    #[test]
+    fn library_song_without_catalog_id_uses_its_catalog_match_then_its_library_id() {
+        let tracks = library_tracks_from_response(&load("library_song.json"));
+        // Matched by Apple Music: play the catalog stream, not the uploaded file.
+        assert_eq!(tracks[4].id, "1440857781");
+        // Uploaded with no match: the library id is all there is to play.
+        assert_eq!(tracks[5].id, "i.upload");
     }
 
     #[test]

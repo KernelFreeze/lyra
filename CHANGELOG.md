@@ -7,6 +7,9 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+- Library songs whose album was re-released by its label play again. Lyra used the song's original catalog id, which Apple removes, instead of the id of the current release.
+
 ## [0.3.0] - 2026-12-16
 
 ### Added
